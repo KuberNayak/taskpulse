@@ -215,6 +215,17 @@
           />
         </div>
 
+        <!-- Optional Parent Project Selector (2-Level Nesting) -->
+        <div class="mb-2.5">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Nest inside (optional)</label>
+          <select
+            id="new-project-parent-select"
+            class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-base sm:text-xs text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+          >
+            <option value="">None (Top-level Project)</option>
+          </select>
+        </div>
+
         <div class="flex justify-end items-center gap-2">
           <button id="cancel-project-btn" type="button" class="px-3 py-1 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
             Cancel
@@ -238,11 +249,11 @@
 
   <!-- Top App Navigation Bar -->
   <header class="w-full max-w-5xl flex items-center justify-between py-3.5 px-4 sm:px-6">
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
       <button
         id="nav-home-btn"
         title="Go to Home Grid View"
-        class="flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl border transition-all duration-200 font-bold text-xs shadow-sm bg-indigo-600 text-white border-indigo-600 shadow-indigo-600/20 active:scale-95"
+        class="flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl border transition-all duration-200 font-bold text-xs shadow-sm bg-indigo-600 text-white border-indigo-600 shadow-indigo-600/20 active:scale-95 flex-shrink-0"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -253,7 +264,7 @@
       <button
         id="open-sidebar-btn"
         title="Open Project Drawer"
-        class="p-2 sm:px-3 sm:py-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition flex items-center gap-2"
+        class="p-2 sm:px-3 sm:py-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shadow-sm active:scale-95 transition flex items-center gap-2 flex-shrink-0"
       >
         <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -261,15 +272,19 @@
         <span class="text-xs font-bold hidden sm:inline text-slate-600 dark:text-slate-300">Projects</span>
       </button>
 
-      <div class="hidden sm:flex items-center gap-2 ml-1 cursor-pointer group" id="header-project-trigger" title="Switch project">
+      <div class="hidden sm:flex items-center gap-1.5 ml-1 min-w-0" id="header-project-trigger">
         <span class="text-slate-300 dark:text-slate-700 text-sm">/</span>
-        <span id="header-project-emoji" class="text-lg">🎯</span>
-        <span id="header-project-name" class="font-bold text-sm tracking-tight text-slate-800 dark:text-slate-200 line-clamp-1 max-w-[180px]">Daily Goals</span>
+        <button id="header-parent-crumb" class="hidden items-center gap-1 text-xs font-semibold text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition truncate max-w-[120px]"></button>
+        <span id="header-parent-sep" class="hidden text-slate-300 dark:text-slate-700 text-sm">/</span>
+        <div id="header-current-crumb" class="flex items-center gap-1.5 cursor-pointer truncate" title="Switch project">
+          <span id="header-project-emoji" class="text-lg">🎯</span>
+          <span id="header-project-name" class="font-bold text-sm tracking-tight text-slate-800 dark:text-slate-200 truncate max-w-[160px]">Daily Goals</span>
+        </div>
       </div>
     </div>
 
     <!-- Right-side controls: Sync Status Pill + Lock Button + Sound + Theme -->
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2 flex-shrink-0">
       <div id="cloud-sync-pill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-400">
         <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
         <span id="sync-text">Live</span>
@@ -314,7 +329,7 @@
           Projects & Progress
         </h2>
         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-          Select any capsule to open checklist. Double-click any title to rename.
+          Select any capsule to open checklist & sub-projects. Double-click any title to rename.
         </p>
       </div>
 
@@ -342,7 +357,7 @@
         <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
         </svg>
-        <span>Back to Project Library</span>
+        <span id="detail-back-label">Back to Project Library</span>
       </button>
 
       <span id="detail-project-task-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
@@ -365,7 +380,7 @@
             
             <div id="cover-art-default" class="w-full h-full p-3 sm:p-4 flex flex-col items-center justify-between text-center bg-white text-slate-900 select-none transition-all">
               <div class="w-full flex items-center justify-between opacity-50">
-                <span class="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Capsule</span>
+                <span id="default-cover-type" class="text-[8px] sm:text-[9px] font-extrabold uppercase tracking-wider text-slate-500">Capsule</span>
                 <span id="default-cover-emoji" class="text-xs sm:text-sm">🎯</span>
               </div>
               <div class="my-auto px-1 flex flex-col items-center">
@@ -454,6 +469,27 @@
         </div>
       </section>
 
+      <!-- Sub-Projects Section (Only shown on Level 1 Root Projects) -->
+      <section id="subprojects-section" class="hidden px-4 sm:px-7 py-4 border-b border-slate-100 dark:border-slate-800/60 bg-slate-50/50 dark:bg-slate-900/30">
+        <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sub-Projects</span>
+            <span id="subprojects-count-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400">0</span>
+          </div>
+          <button
+            id="detail-add-subproject-btn"
+            type="button"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 text-[11px] font-bold transition active:scale-95"
+          >
+            <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Add Sub-Project</span>
+          </button>
+        </div>
+        <div id="subprojects-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+      </section>
+
       <!-- Checklist Section -->
       <section class="p-4 sm:p-7 flex flex-col gap-3.5 sm:gap-4">
         <div class="flex items-center justify-between pb-1 border-b border-slate-100 dark:border-slate-800/50">
@@ -470,12 +506,22 @@
             <input
               id="task-input"
               type="text"
-              placeholder="Add a new checklist item..."
-              maxlength="90"
+              placeholder="Add item or paste a bulleted list..."
+              maxlength="2000"
               autocomplete="off"
               class="w-full bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-base sm:text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition shadow-sm font-medium"
             />
           </div>
+          <button
+            id="open-bulk-modal-btn"
+            type="button"
+            title="Paste bulleted list as tasks"
+            class="px-3 sm:px-3.5 py-2.5 sm:py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 active:scale-95 transition flex items-center justify-center shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h10" />
+            </svg>
+          </button>
           <button
             type="submit"
             class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl transition flex items-center justify-center shadow-md shadow-indigo-500/20"
@@ -514,7 +560,7 @@
               </svg>
             </div>
             <p class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">No checklist items found</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Add a task above or switch your active filter</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Add a task above, paste a bulleted list, or switch filter</p>
           </div>
         </div>
       </section>
@@ -531,7 +577,43 @@
     </div>
   </main>
 
-  <!-- Modals -->
+  <!-- Bulk Paste Bulleted List Modal -->
+  <div id="bulk-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200 p-4">
+    <div id="bulk-modal-box" class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl transform scale-95 transition-transform duration-200">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h10" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-slate-800 dark:text-slate-100">Paste Bulleted List</h3>
+            <span class="text-[11px] text-slate-400">Each line becomes a checklist task</span>
+          </div>
+        </div>
+        <button id="close-bulk-modal-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="mt-4">
+        <textarea
+          id="bulk-tasks-textarea"
+          rows="6"
+          placeholder="- First task&#10;- Second task&#10;* Third task&#10;1. Fourth task"
+          class="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-base sm:text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"
+        ></textarea>
+      </div>
+      <div class="mt-4 flex items-center justify-end gap-2">
+        <button id="cancel-bulk-btn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancel</button>
+        <button id="confirm-bulk-btn" type="button" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 transition">Convert to Tasks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cover Modal -->
   <div id="cover-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200 p-4">
     <div class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl transform scale-95 transition-transform duration-200" id="cover-modal-box">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -587,6 +669,7 @@
     </div>
   </div>
 
+  <!-- Rename Modal -->
   <div id="rename-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200 p-4">
     <div class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl transform scale-95 transition-transform duration-200" id="rename-modal-box">
       <div class="flex items-center gap-2.5 mb-3">
@@ -614,6 +697,7 @@
     </div>
   </div>
 
+  <!-- Delete Modal -->
   <div id="delete-modal" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/50 dark:bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200 p-4">
     <div id="delete-modal-box" class="w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-2xl transform scale-95 transition-transform duration-200">
       <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950/70 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
@@ -713,6 +797,7 @@
     const SEED_PROJECTS = [
       {
         id: 'proj_daily',
+        parentId: null,
         name: 'Daily Goals',
         emoji: '🎯',
         coverArt: '',
@@ -735,7 +820,6 @@
     let projectPendingDeleteId = null;
     let projectPendingRenameId = null;
 
-    // Check if device already verified the correct PIN
     let isUnlocked = localStorage.getItem('taskpulse_unlocked_v1') === 'true';
 
     const RADIUS = 64;
@@ -754,13 +838,22 @@
     const homeGrid = document.getElementById('home-grid');
     const homeCreateProjBtn = document.getElementById('home-create-proj-btn');
     const detailBackHomeBtn = document.getElementById('detail-back-home-btn');
+    const detailBackLabel = document.getElementById('detail-back-label');
     const detailProjectTaskPill = document.getElementById('detail-project-task-pill');
+
+    const subprojectsSection = document.getElementById('subprojects-section');
+    const subprojectsCountPill = document.getElementById('subprojects-count-pill');
+    const subprojectsList = document.getElementById('subprojects-list');
+    const detailAddSubprojectBtn = document.getElementById('detail-add-subproject-btn');
 
     const sidebar = document.getElementById('sidebar');
     const sidebarBackdrop = document.getElementById('sidebar-backdrop');
     const openSidebarBtn = document.getElementById('open-sidebar-btn');
     const closeSidebarBtn = document.getElementById('close-sidebar-btn');
     const headerProjectTrigger = document.getElementById('header-project-trigger');
+    const headerParentCrumb = document.getElementById('header-parent-crumb');
+    const headerParentSep = document.getElementById('header-parent-sep');
+    const headerCurrentCrumb = document.getElementById('header-current-crumb');
     const headerProjectName = document.getElementById('header-project-name');
     const headerProjectEmoji = document.getElementById('header-project-emoji');
     const activeProjectTag = document.getElementById('active-project-tag');
@@ -772,6 +865,7 @@
     const openNewProjectBtn = document.getElementById('open-new-project-btn');
     const newProjectForm = document.getElementById('new-project-form');
     const newProjectInput = document.getElementById('new-project-input');
+    const newProjectParentSelect = document.getElementById('new-project-parent-select');
     const cancelProjectBtn = document.getElementById('cancel-project-btn');
     const confirmProjectBtn = document.getElementById('confirm-project-btn');
     const selectedEmojiBtn = document.getElementById('selected-emoji-btn');
@@ -779,11 +873,20 @@
 
     const coverArtImg = document.getElementById('cover-art-img');
     const coverArtDefault = document.getElementById('cover-art-default');
+    const defaultCoverType = document.getElementById('default-cover-type');
     const defaultCoverTitle = document.getElementById('default-cover-title');
     const defaultCoverEmoji = document.getElementById('default-cover-emoji');
     const coverArtRatioBadge = document.getElementById('cover-art-ratio-badge');
     const addCoverBtn = document.getElementById('add-cover-btn');
     const deleteCoverBtn = document.getElementById('delete-cover-btn');
+
+    const bulkModal = document.getElementById('bulk-modal');
+    const bulkModalBox = document.getElementById('bulk-modal-box');
+    const openBulkModalBtn = document.getElementById('open-bulk-modal-btn');
+    const closeBulkModalBtn = document.getElementById('close-bulk-modal-btn');
+    const cancelBulkBtn = document.getElementById('cancel-bulk-btn');
+    const confirmBulkBtn = document.getElementById('confirm-bulk-btn');
+    const bulkTasksTextarea = document.getElementById('bulk-tasks-textarea');
 
     const coverModal = document.getElementById('cover-modal');
     const coverModalBox = document.getElementById('cover-modal-box');
@@ -843,9 +946,54 @@
     }
 
     // ==========================================
+    // NESTING HELPERS (2 LEVELS)
+    // ==========================================
+    function getRootProjects() {
+      return projects.filter(p => !p.parentId);
+    }
+
+    function getChildProjects(parentId) {
+      return projects.filter(p => p.parentId === parentId);
+    }
+
+    function getParentProject(project) {
+      if (!project || !project.parentId) return null;
+      return projects.find(p => p.id === project.parentId) || null;
+    }
+
+    // ==========================================
+    // BULLETED LIST PARSER
+    // ==========================================
+    function parseBulletedList(rawText) {
+      if (!rawText) return [];
+      return rawText
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .map(line => line.replace(/^([-*•▪◦‣⁃]|\d+[.)]|\[[ xX]?\])\s+/, '').trim())
+        .filter(line => line.length > 0);
+    }
+
+    function addMultipleTasks(titles) {
+      const project = getActiveProject();
+      if (!project || !titles.length) return;
+      if (!project.tasks) project.tasks = [];
+      const baseTime = Date.now();
+      titles.forEach((title, idx) => {
+        project.tasks.push({
+          id: 't_' + baseTime + '_' + idx,
+          title: title.slice(0, 120),
+          done: false
+        });
+      });
+      saveData();
+      renderActiveProject();
+      taskList.scrollTop = taskList.scrollHeight;
+      showToast(`Added ${titles.length} task${titles.length === 1 ? '' : 's'}`);
+    }
+
+    // ==========================================
     // CLIENT-SIDE ENCRYPTED FIREBASE SYNC ENGINE
     // ==========================================
-    // Generates a path based on SHA-256 of the required PIN so nobody can guess the cloud file URL
     const VAULT_ENDPOINT_HASH = CryptoJS.SHA256("taskpulse_" + REQUIRED_PIN).toString().substring(0, 16);
 
     function getEndpoint() {
@@ -975,7 +1123,7 @@
       
       if (entered !== REQUIRED_PIN) {
         lockCard.classList.remove('shake');
-        void lockCard.offsetWidth; // trigger reflow for animation restart
+        void lockCard.offsetWidth;
         lockCard.classList.add('shake');
         vaultPinInput.value = '';
         showToast('Incorrect passcode');
@@ -1001,9 +1149,19 @@
       showToast('Vault locked');
     });
 
-    function calculateProgress(project) {
-      const total = project.tasks ? project.tasks.length : 0;
-      const done = project.tasks ? project.tasks.filter(t => t.done).length : 0;
+    // Rolls up child sub-project tasks for Level 1 parent projects
+    function calculateProgress(project, includeChildren = true) {
+      let total = project.tasks ? project.tasks.length : 0;
+      let done = project.tasks ? project.tasks.filter(t => t.done).length : 0;
+
+      if (includeChildren && !project.parentId) {
+        const children = getChildProjects(project.id);
+        children.forEach(child => {
+          total += child.tasks ? child.tasks.length : 0;
+          done += child.tasks ? child.tasks.filter(t => t.done).length : 0;
+        });
+      }
+
       const progress = total === 0 ? 0 : done / total;
       const percent = Math.round(progress * 100);
       const hue = Math.round(progress * 142);
@@ -1015,20 +1173,34 @@
       if (view === 'home') {
         viewHome.classList.remove('hidden');
         viewDetail.classList.add('hidden');
-        navHomeBtn.className = "flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl border transition-all duration-200 font-bold text-xs shadow-sm bg-indigo-600 text-white border-indigo-600 shadow-indigo-600/20 active:scale-95";
+        navHomeBtn.className = "flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl border transition-all duration-200 font-bold text-xs shadow-sm bg-indigo-600 text-white border-indigo-600 shadow-indigo-600/20 active:scale-95 flex-shrink-0";
         headerProjectTrigger.classList.add('hidden');
         renderHomeGrid();
       } else {
         viewHome.classList.add('hidden');
         viewDetail.classList.remove('hidden');
-        navHomeBtn.className = "flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl border transition-all duration-200 font-bold text-xs shadow-sm border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95";
+        navHomeBtn.className = "flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-2xl border transition-all duration-200 font-bold text-xs shadow-sm border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 flex-shrink-0";
         headerProjectTrigger.classList.remove('hidden');
         renderActiveProject();
       }
     }
 
     navHomeBtn.addEventListener('click', () => setView('home'));
-    detailBackHomeBtn.addEventListener('click', () => setView('home'));
+    detailBackHomeBtn.addEventListener('click', () => {
+      const proj = getActiveProject();
+      const parent = getParentProject(proj);
+      if (parent) {
+        selectProjectAndOpenDetail(parent.id);
+      } else {
+        setView('home');
+      }
+    });
+
+    headerParentCrumb.addEventListener('click', () => {
+      const proj = getActiveProject();
+      const parent = getParentProject(proj);
+      if (parent) selectProjectAndOpenDetail(parent.id);
+    });
 
     function selectProjectAndOpenDetail(projectId) {
       activeProjectId = projectId;
@@ -1093,9 +1265,11 @@
 
     function renderHomeGrid() {
       homeGrid.innerHTML = '';
+      const rootProjects = getRootProjects();
 
-      projects.forEach(project => {
-        const { total, done, percent, hue } = calculateProgress(project);
+      rootProjects.forEach(project => {
+        const { total, done, percent, hue } = calculateProgress(project, true);
+        const children = getChildProjects(project.id);
         const strokeColor = `hsl(${hue}, 86%, 45%)`;
 
         const card = document.createElement('div');
@@ -1107,10 +1281,15 @@
             ${project.coverArt ? `
               <img src="${project.coverArt}" alt="${escapeHtml(project.name)}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-40 group-hover:opacity-20 transition-opacity"></div>
-              <div class="absolute bottom-2.5 left-2.5 z-10 pointer-events-none">
+              <div class="absolute bottom-2.5 left-2.5 z-10 pointer-events-none flex items-center gap-1">
                 <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-black/60 backdrop-blur-sm text-white/90">
                   ${project.emoji} 2:3
                 </span>
+                ${children.length > 0 ? `
+                  <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-indigo-600/90 backdrop-blur-sm text-white">
+                    ${children.length} sub
+                  </span>
+                ` : ''}
               </div>
             ` : `
               <div class="w-full h-full p-4 flex flex-col items-center justify-between text-center bg-white text-slate-900 transition-colors">
@@ -1122,13 +1301,18 @@
                   <h4 class="editable-project-title font-extrabold text-sm sm:text-base leading-tight tracking-tight text-slate-900 hover:text-indigo-600 transition-colors line-clamp-4 break-words cursor-text p-1 rounded-lg hover:bg-slate-50" title="Double-click to rename" data-id="${project.id}">
                     ${escapeHtml(project.name)}
                   </h4>
+                  ${children.length > 0 ? `
+                    <span class="mt-1.5 text-[9px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">
+                      ${children.length} sub-project${children.length === 1 ? '' : 's'}
+                    </span>
+                  ` : ''}
                 </div>
                 <div class="w-full flex justify-center">
                   <span class="text-[8px] font-bold uppercase tracking-widest text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">TrackTheTask</span>
                 </div>
               </div>
             `}
-            ${percent === 100 ? `
+            ${percent === 100 && total > 0 ? `
               <div class="absolute top-2 right-2 z-10">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white shadow-sm flex items-center gap-1">✓ DONE</span>
               </div>
@@ -1193,14 +1377,21 @@
       `;
       addCard.addEventListener('click', () => {
         openSidebar();
-        showNewProjectForm();
+        showNewProjectForm('');
       });
       homeGrid.appendChild(addCard);
     }
 
     homeCreateProjBtn.addEventListener('click', () => {
       openSidebar();
-      showNewProjectForm();
+      showNewProjectForm('');
+    });
+
+    detailAddSubprojectBtn.addEventListener('click', () => {
+      const proj = getActiveProject();
+      if (!proj || proj.parentId) return;
+      openSidebar();
+      showNewProjectForm(proj.id);
     });
 
     function openSidebar() {
@@ -1225,9 +1416,21 @@
     openSidebarBtn.addEventListener('click', openSidebar);
     closeSidebarBtn.addEventListener('click', closeSidebar);
     sidebarBackdrop.addEventListener('click', closeSidebar);
-    headerProjectTrigger.addEventListener('click', openSidebar);
+    headerCurrentCrumb.addEventListener('click', openSidebar);
 
-    function showNewProjectForm() {
+    function populateParentSelect(preselectedParentId = '') {
+      newProjectParentSelect.innerHTML = '<option value="">None (Top-level Project)</option>';
+      getRootProjects().forEach(root => {
+        const opt = document.createElement('option');
+        opt.value = root.id;
+        opt.textContent = `${root.emoji} ${root.name}`;
+        if (root.id === preselectedParentId) opt.selected = true;
+        newProjectParentSelect.appendChild(opt);
+      });
+    }
+
+    function showNewProjectForm(preselectedParentId = '') {
+      populateParentSelect(preselectedParentId);
       newProjectForm.classList.remove('hidden');
       openNewProjectBtn.classList.add('hidden');
       newProjectInput.value = '';
@@ -1242,7 +1445,7 @@
       emojiPicker.classList.add('hidden');
     }
 
-    openNewProjectBtn.addEventListener('click', showNewProjectForm);
+    openNewProjectBtn.addEventListener('click', () => showNewProjectForm(''));
     cancelProjectBtn.addEventListener('click', hideNewProjectForm);
 
     selectedEmojiBtn.addEventListener('click', (e) => {
@@ -1271,8 +1474,10 @@
         showToast('Please enter a project name');
         return;
       }
+      const parentId = newProjectParentSelect.value || null;
       const newProj = {
         id: 'proj_' + Date.now(),
+        parentId: parentId,
         name: name,
         emoji: selectedNewEmoji || '🎯',
         coverArt: '',
@@ -1286,7 +1491,7 @@
       renderProjectsSidebar();
       closeSidebar();
       setView('detail');
-      showToast(`Created "${name}"`);
+      showToast(parentId ? `Created sub-project "${name}"` : `Created "${name}"`);
     }
 
     confirmProjectBtn.addEventListener('click', createNewProject);
@@ -1295,6 +1500,51 @@
       if (e.key === 'Escape') hideNewProjectForm();
     });
 
+    // ==========================================
+    // BULK PASTE MODAL HANDLERS
+    // ==========================================
+    function openBulkModal() {
+      bulkTasksTextarea.value = '';
+      bulkModal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bulkModal.classList.remove('opacity-0');
+        bulkModal.classList.add('opacity-100');
+        bulkModalBox.classList.remove('scale-95');
+        bulkModalBox.classList.add('scale-100');
+        bulkTasksTextarea.focus();
+      });
+    }
+
+    function closeBulkModal() {
+      bulkModal.classList.remove('opacity-100');
+      bulkModal.classList.add('opacity-0');
+      bulkModalBox.classList.remove('scale-100');
+      bulkModalBox.classList.add('scale-95');
+      setTimeout(() => {
+        bulkModal.classList.add('hidden');
+      }, 200);
+    }
+
+    openBulkModalBtn.addEventListener('click', openBulkModal);
+    closeBulkModalBtn.addEventListener('click', closeBulkModal);
+    cancelBulkBtn.addEventListener('click', closeBulkModal);
+    bulkModal.addEventListener('click', (e) => {
+      if (e.target === bulkModal) closeBulkModal();
+    });
+
+    confirmBulkBtn.addEventListener('click', () => {
+      const items = parseBulletedList(bulkTasksTextarea.value);
+      if (items.length === 0) {
+        showToast('Paste at least one item');
+        return;
+      }
+      addMultipleTasks(items);
+      closeBulkModal();
+    });
+
+    // ==========================================
+    // COVER MODAL HANDLERS
+    // ==========================================
     function openCoverModal() {
       const proj = getActiveProject();
       coverUrlInput.value = (proj && proj.coverArt && proj.coverArt.startsWith('http')) ? proj.coverArt : '';
@@ -1375,6 +1625,7 @@
       const proj = getActiveProject();
       if (!proj) return;
 
+      defaultCoverType.textContent = proj.parentId ? 'Sub-Project' : 'Capsule';
       defaultCoverTitle.textContent = proj.name;
       defaultCoverEmoji.textContent = proj.emoji;
 
@@ -1393,6 +1644,9 @@
       }
     }
 
+    // ==========================================
+    // RENAME & DELETE MODALS
+    // ==========================================
     function openRenameModal(projectId) {
       const proj = projects.find(p => p.id === projectId);
       if (!proj) return;
@@ -1445,6 +1699,7 @@
           headerProjectName.textContent = newName;
         }
         if (activeView === 'home') renderHomeGrid();
+        else renderActiveProject();
         showToast(`Renamed to "${newName}"`);
       }
       closeRenameModal();
@@ -1460,13 +1715,17 @@
       const proj = projects.find(p => p.id === projectId);
       if (!proj) return;
       
-      if (projects.length <= 1) {
-        showToast('Cannot delete the only project');
+      if (!proj.parentId && getRootProjects().length <= 1) {
+        showToast('Cannot delete the only top-level project');
         return;
       }
 
+      const children = getChildProjects(projectId);
       projectPendingDeleteId = projectId;
-      deleteModalMsg.innerHTML = `Are you sure you want to delete <strong class="text-slate-800 dark:text-slate-100">"${escapeHtml(proj.name)}"</strong> and its checklist?`;
+      const childNote = children.length > 0
+        ? ` and its <strong>${children.length} sub-project${children.length === 1 ? '' : 's'}</strong>`
+        : '';
+      deleteModalMsg.innerHTML = `Are you sure you want to delete <strong class="text-slate-800 dark:text-slate-100">"${escapeHtml(proj.name)}"</strong>${childNote}?`;
       
       deleteModal.classList.remove('hidden');
       requestAnimationFrame(() => {
@@ -1498,10 +1757,13 @@
       const targetId = projectPendingDeleteId;
       const targetProj = projects.find(p => p.id === targetId);
       const targetName = targetProj ? targetProj.name : 'Project';
+      const parentId = targetProj ? targetProj.parentId : null;
 
-      projects = projects.filter(p => p.id !== targetId);
-      if (activeProjectId === targetId) {
-        activeProjectId = projects[0]?.id || 'proj_daily';
+      // Remove the project and any nested children
+      projects = projects.filter(p => p.id !== targetId && p.parentId !== targetId);
+
+      if (activeProjectId === targetId || !projects.some(p => p.id === activeProjectId)) {
+        activeProjectId = parentId || getRootProjects()[0]?.id || projects[0]?.id || '';
         previousPercent = -1;
       }
 
@@ -1515,79 +1777,112 @@
 
     confirmDeleteBtn.addEventListener('click', executeDeleteProject);
 
-    function renderProjectsSidebar() {
-      projectsListContainer.innerHTML = '';
-      projectCounterBadge.textContent = `${projects.length} Project${projects.length === 1 ? '' : 's'}`;
+    // ==========================================
+    // SIDEBAR RENDERER (2-LEVEL TREE)
+    // ==========================================
+    function createSidebarItem(project, isChild = false) {
+      const { total, done, percent } = calculateProgress(project, !isChild);
+      const isActive = project.id === activeProjectId && activeView === 'detail';
+      const canDelete = isChild || getRootProjects().length > 1;
 
-      projects.forEach(project => {
-        const { total, done, percent } = calculateProgress(project);
-        const isActive = project.id === activeProjectId && activeView === 'detail';
+      const item = document.createElement('div');
+      item.className = `group relative flex items-center justify-between ${isChild ? 'py-2 px-2.5 ml-5 border-l-2 border-slate-200 dark:border-slate-700/80 rounded-r-xl rounded-l-none' : 'p-2.5 rounded-2xl border'} cursor-pointer transition-all ${
+        isActive
+          ? 'bg-indigo-50/80 dark:bg-indigo-950/40 ' + (isChild ? 'border-l-indigo-500' : 'border-indigo-200 dark:border-indigo-800/60 shadow-sm')
+          : 'bg-transparent ' + (isChild ? '' : 'border-transparent ') + 'hover:bg-slate-100/70 dark:hover:bg-slate-800/60 text-slate-600 dark:text-slate-300'
+      }`;
 
-        const item = document.createElement('div');
-        item.className = `group relative flex items-center justify-between p-2.5 rounded-2xl cursor-pointer transition-all border ${
-          isActive
-            ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800/60 shadow-sm'
-            : 'bg-transparent border-transparent hover:bg-slate-100/70 dark:hover:bg-slate-800/60 text-slate-600 dark:text-slate-300'
-        }`;
-
-        item.innerHTML = `
-          <div class="flex items-center gap-3 flex-1 min-w-0 select-project-trigger mr-2" data-id="${project.id}">
-            <div class="w-8 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-white dark:bg-slate-800 flex items-center justify-center border border-slate-300/60 dark:border-slate-700/60 shadow-xs">
-              ${project.coverArt ? `
-                <img src="${project.coverArt}" class="w-full h-full object-cover" alt="" />
-              ` : `
-                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">${project.emoji}</span>
-              `}
-            </div>
-            
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-bold truncate ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-800 dark:text-slate-200'}">
-                  ${escapeHtml(project.name)}
-                </span>
-              </div>
-              <div class="flex items-center gap-2 text-[11px] text-slate-400 font-medium">
-                <span>${done}/${total} done</span>
-                <span>•</span>
-                <span class="${percent === 100 ? 'text-emerald-500 font-bold' : ''}">${percent}%</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-0.5 z-10">
-            <button
-              type="button"
-              class="rename-project-btn p-1.5 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors"
-              title="Rename project"
-              data-id="${project.id}"
-            >
-              <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-            </button>
-
-            ${projects.length > 1 ? `
-              <button
-                type="button"
-                class="delete-project-btn p-1.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
-                title="Delete project"
-                data-id="${project.id}"
-              >
-                <svg class="w-4 h-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-              </button>
+      item.innerHTML = `
+        <div class="flex items-center gap-2.5 flex-1 min-w-0 select-project-trigger mr-1" data-id="${project.id}">
+          <div class="${isChild ? 'w-6 h-7 rounded-md' : 'w-8 h-10 rounded-lg'} overflow-hidden flex-shrink-0 bg-white dark:bg-slate-800 flex items-center justify-center border border-slate-300/60 dark:border-slate-700/60 shadow-xs">
+            ${project.coverArt ? `
+              <img src="${project.coverArt}" class="w-full h-full object-cover" alt="" />
             ` : `
-              <span class="w-7"></span>
+              <span class="${isChild ? 'text-[11px]' : 'text-xs'} font-bold text-slate-800 dark:text-slate-200">${project.emoji}</span>
             `}
           </div>
-        `;
+          
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="${isChild ? 'text-xs' : 'text-sm'} font-bold truncate ${isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-800 dark:text-slate-200'}">
+                ${escapeHtml(project.name)}
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] text-slate-400 font-medium">
+              <span>${done}/${total}</span>
+              <span>•</span>
+              <span class="${percent === 100 && total > 0 ? 'text-emerald-500 font-bold' : ''}">${percent}%</span>
+            </div>
+          </div>
+        </div>
 
-        projectsListContainer.appendChild(item);
+        <div class="flex items-center gap-0.5 z-10">
+          ${!isChild ? `
+            <button
+              type="button"
+              class="add-subproject-btn p-1.5 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors"
+              title="Add sub-project"
+              data-id="${project.id}"
+            >
+              <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </button>
+          ` : ''}
+          <button
+            type="button"
+            class="rename-project-btn p-1.5 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors"
+            title="Rename project"
+            data-id="${project.id}"
+          >
+            <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+          </button>
+
+          ${canDelete ? `
+            <button
+              type="button"
+              class="delete-project-btn p-1.5 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors"
+              title="Delete project"
+              data-id="${project.id}"
+            >
+              <svg class="w-3.5 h-3.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          ` : `
+            <span class="w-6"></span>
+          `}
+        </div>
+      `;
+      return item;
+    }
+
+    function renderProjectsSidebar() {
+      projectsListContainer.innerHTML = '';
+      const roots = getRootProjects();
+      const subCount = projects.length - roots.length;
+      projectCounterBadge.textContent = `${roots.length} Project${roots.length === 1 ? '' : 's'}${subCount > 0 ? ` • ${subCount} Sub` : ''}`;
+
+      roots.forEach(root => {
+        projectsListContainer.appendChild(createSidebarItem(root, false));
+        const children = getChildProjects(root.id);
+        children.forEach(child => {
+          projectsListContainer.appendChild(createSidebarItem(child, true));
+        });
       });
     }
 
     projectsListContainer.addEventListener('click', (e) => {
+      const addSubBtn = e.target.closest('.add-subproject-btn');
+      if (addSubBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        showNewProjectForm(addSubBtn.getAttribute('data-id'));
+        return;
+      }
+
       const renameBtn = e.target.closest('.rename-project-btn');
       if (renameBtn) {
         e.preventDefault();
@@ -1640,7 +1935,7 @@
     function updateProgressRing() {
       const project = getActiveProject();
       if (!project) return;
-      const { total, done, progress, percent, hue } = calculateProgress(project);
+      const { total, done, progress, percent, hue } = calculateProgress(project, true);
 
       const offset = CIRCUMFERENCE - (progress * CIRCUMFERENCE);
       progressCircle.style.strokeDashoffset = offset;
@@ -1682,9 +1977,70 @@
       previousPercent = percent;
     }
 
+    function renderSubprojectsSection(project) {
+      if (project.parentId) {
+        subprojectsSection.classList.add('hidden');
+        return;
+      }
+
+      subprojectsSection.classList.remove('hidden');
+      const children = getChildProjects(project.id);
+      subprojectsCountPill.textContent = children.length;
+      subprojectsList.innerHTML = '';
+
+      if (children.length === 0) {
+        subprojectsList.innerHTML = `
+          <div class="col-span-full text-[11px] text-slate-400 dark:text-slate-500 py-1">
+            No sub-projects yet. Click <strong>Add Sub-Project</strong> to nest a second level.
+          </div>
+        `;
+        return;
+      }
+
+      children.forEach(child => {
+        const { total, done, percent, hue } = calculateProgress(child, false);
+        const barColor = `hsl(${hue}, 86%, 45%)`;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = "flex flex-col gap-1.5 p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-xs transition text-left group";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 w-full">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-sm">${child.emoji}</span>
+              <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${escapeHtml(child.name)}</span>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400 flex-shrink-0">${done}/${total}</span>
+          </div>
+          <div class="flex items-center gap-2 w-full">
+            <div class="flex-1 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${percent}%; background-color: ${barColor};"></div>
+            </div>
+            <span class="metric-brico text-[10px] font-bold text-slate-600 dark:text-slate-400">${percent}%</span>
+          </div>
+        `;
+        card.addEventListener('click', () => selectProjectAndOpenDetail(child.id));
+        subprojectsList.appendChild(card);
+      });
+    }
+
     function renderActiveProject() {
       const project = getActiveProject();
       if (!project) return;
+
+      const parent = getParentProject(project);
+      if (parent) {
+        headerParentCrumb.textContent = `${parent.emoji} ${parent.name}`;
+        headerParentCrumb.classList.remove('hidden');
+        headerParentCrumb.classList.add('inline-flex');
+        headerParentSep.classList.remove('hidden');
+        detailBackLabel.textContent = `Back to ${parent.name}`;
+      } else {
+        headerParentCrumb.classList.add('hidden');
+        headerParentCrumb.classList.remove('inline-flex');
+        headerParentSep.classList.add('hidden');
+        detailBackLabel.textContent = 'Back to Project Library';
+      }
 
       headerProjectName.textContent = project.name;
       headerProjectEmoji.textContent = project.emoji;
@@ -1692,6 +2048,7 @@
       projectDescInput.value = project.description || '';
 
       updateCoverDisplay();
+      renderSubprojectsSection(project);
 
       taskList.innerHTML = '';
       const filteredTasks = (project.tasks || []).filter(task => {
@@ -1794,19 +2151,26 @@
       if (delBtn) deleteTask(delBtn.getAttribute('data-id'));
     });
 
+    // Smart Paste: automatically converts multi-line bulleted lists pasted into the single-line input
+    taskInput.addEventListener('paste', (e) => {
+      const text = (e.clipboardData || window.clipboardData).getData('text');
+      if (text && text.includes('\n')) {
+        e.preventDefault();
+        const items = parseBulletedList(text);
+        if (items.length > 0) {
+          addMultipleTasks(items);
+        }
+      }
+    });
+
     addTaskForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const text = taskInput.value.trim();
-      if (!text) return;
-      const project = getActiveProject();
-      if (!project) return;
-      if (!project.tasks) project.tasks = [];
-      project.tasks.push({ id: 't_' + Date.now(), title: text, done: false });
+      const raw = taskInput.value.trim();
+      if (!raw) return;
+      const items = parseBulletedList(raw);
+      if (items.length === 0) return;
       taskInput.value = '';
-      saveData();
-      renderActiveProject();
-      taskList.scrollTop = taskList.scrollHeight; // Auto-scroll to the newly added task
-      showToast('Item added');
+      addMultipleTasks(items);
     });
 
     projectDescInput.addEventListener('input', (e) => {
@@ -1866,7 +2230,6 @@
     });
 
     async function initApp() {
-      // 1. Theme
       const savedTheme = localStorage.getItem('taskpulse_theme');
       if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
@@ -1874,7 +2237,6 @@
         document.documentElement.classList.remove('dark');
       }
 
-      // 2. Load cached local backup immediately for instant paint
       try {
         const stored = localStorage.getItem('taskpulse_projects_v5');
         if (stored) {
@@ -1892,7 +2254,6 @@
       renderProjectsSidebar();
       setView('home');
 
-      // 3. Passcode Gate Check
       if (!isUnlocked) {
         lockScreen.classList.remove('hidden');
         vaultPinInput.focus();
