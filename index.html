@@ -1801,10 +1801,11 @@
       const project = getActiveProject();
       if (!project) return;
       if (!project.tasks) project.tasks = [];
-      project.tasks.unshift({ id: 't_' + Date.now(), title: text, done: false });
+      project.tasks.push({ id: 't_' + Date.now(), title: text, done: false });
       taskInput.value = '';
       saveData();
       renderActiveProject();
+      taskList.scrollTop = taskList.scrollHeight; // Auto-scroll to the newly added task
       showToast('Item added');
     });
 
