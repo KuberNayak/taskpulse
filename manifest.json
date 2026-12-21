@@ -1,6 +1,6 @@
 {
-  "name": "TaskPulse",
-  "short_name": "TaskPulse",
+  "name": "TrackTheTask",
+  "short_name": "TrackTheTask",
   "description": "Interactive Project Tracker and Dashboard",
   "start_url": "./",
   "display": "standalone",
